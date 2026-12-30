@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Post a job | Skillora</title>
+<link rel="stylesheet" href="css/style.css?v=4">
+</head>
+<body>
+<nav></nav>
+<main class="auth">
+    <aside>
+        <h1>Find the right person</h1>
+        <p>Describe the work clearly and set your budget.</p>
+    </aside>
+<form action="jobs" method="post">
+    <h2>Post a job</h2>
+     <label>Category <select name="category">
+       <option>Web development</option><option>Design</option>
+       <option>Writing</option><option>Translation</option>
+   </select></label>
+    <label>Title <input name="title" required></label>
+    <label>Description <textarea name="description" rows="4" required></textarea></label>
+    <label>Budget (ETB) <input type="number" name="budget" min="1" required></label>
+    <button class="button">Post job</button>
+</form>
+</main>
+
+<script src="js/theme.js?v=4"></script>
+</body>
+</html>

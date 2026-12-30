@@ -1,0 +1,5 @@
+src/main/webapp/WEB-INF/classes
+target/
+.vscode/
+*.zip
+*.log
