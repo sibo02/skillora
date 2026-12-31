@@ -20,13 +20,15 @@ public class LoginServlet extends HttpServlet {
             throws IOException {
         String message = "Wrong email or password";
 
-        String sql = "SELECT name, password_hash FROM users WHERE email = ?";
+        String sql = "SELECT name, role, password_hash FROM users WHERE email = ?";
         try (Connection db = Db.connect(); PreparedStatement query = db.prepareStatement(sql)) {
             query.setString(1, request.getParameter("email"));
             ResultSet row = query.executeQuery();
             if (row.next() && Password.matches(request.getParameter("password"), row.getString("password_hash"))) {
                 request.getSession().setAttribute("name", row.getString("name"));
-                message = "You are logged in";
+                request.getSession().setAttribute("role", row.getString("role"));
+                response.sendRedirect("dashboard");
+                return;
             }
         } catch (Exception e) {
             log("Login failed", e);
@@ -35,6 +37,6 @@ public class LoginServlet extends HttpServlet {
 
         response.setContentType("text/html;charset=UTF-8");
         response.getWriter().println("<link rel='stylesheet' href='css/style.css'><section><h1>"
-            + message + "</h1><a class='button' href='index.html'>Go to home</a></section>");
+            + message + "</h1><a class='button' href='login.html'>Try again</a></section>");
     }
 }

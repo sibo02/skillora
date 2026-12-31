@@ -37,17 +37,20 @@ public class JobServlet extends HttpServlet {
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws IOException {
         response.setContentType("text/html;charset=UTF-8");
-        String sql = "SELECT category, title, description, budget FROM jobs ORDER BY id DESC";
+        String sql = "SELECT id,category, title, description, budget FROM jobs ORDER BY id DESC";
 
         try (Connection db = Db.connect(); PreparedStatement query = db.prepareStatement(sql)) {
             ResultSet row = query.executeQuery();
             while (row.next()) {
-                response.getWriter().println("<a class='work p' href='register.html?role=freelancer'>"
-                 + "<small>" + clean(row.getString("category")) + "</small>"
-                 + "<h3>" + clean(row.getString("title")) + "</h3>"
-                 + "<p>" + clean(row.getString("description")) + "</p>"
-                 + "<div class='laptop'><div class='screen'><small>Fixed price</small><br>"
-                 + "<b>" + row.getInt("budget") + " ETB</b></div></div></a>");
+               response.getWriter().println("<div class='work p'>"
+                + "<small>" + clean(row.getString("category")) + "</small>"
+                + "<h3>" + clean(row.getString("title")) + "</h3>"
+                + "<p>" + clean(row.getString("description")) + "</p>"
+                + "<b>" + row.getInt("budget") + " ETB</b>"
+                + "<form class='apply' action='apply' method='post'>"
+                + "<input type='hidden' name='jobId' value='" + row.getInt("id") + "'>"
+                + "<textarea name='message' rows='3' placeholder='Why are you a good fit?' required></textarea>"
+                + "<button class='button'>Apply</button></form></div>");
             }
         } catch (Exception e) {
             log("Load jobs failed", e);
